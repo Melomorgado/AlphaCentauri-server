@@ -1,27 +1,17 @@
-#account/serializer.py
-from accounts.models import Account
-from accounts.models import Role
 from rest_framework import serializers
-from accounts import models
+from .models import Account
+from django.contrib.auth.hashers import make_password
+
 
 class AccountSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Account 
+        model = Account
         fields = '__all__'
 
-class RoleSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Role
-        fields = '__all__'
+    def create(self, validated_data):
+        raw_password = validated_data['password']
 
-class PlanetClassSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = models.PlanetClass
-        fields = '__all__'
+        if raw_password:
+            validated_data['password'] = make_password(raw_password)
 
-class PlanetDiscoverySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = models.PlanetDiscovery
-        fields = '__all__'
-
-
+        return super().create(validated_data)
