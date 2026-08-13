@@ -3,7 +3,7 @@ from .views import PlanetDiscoveryList, PlanetDiscoveryCreate, PlanetDiscoveryDe
 
 urlpatterns = [
     path('', PlanetDiscoveryList.as_view()),
-    path('edit/<int:pk>/', PlanetDiscoveryEdit.as_view()),
-    path('delete/<int:pk>/', PlanetDiscoveryDelete.as_view()),
-    path('create/', PlanetDiscoveryCreate.as_view()),
+    path('<int:pk>/', PlanetDiscoveryEdit.as_view()),
+    path('<int:pk>/', PlanetDiscoveryDelete.as_view()),
+    path('', PlanetDiscoveryCreate.as_view()),
 ]

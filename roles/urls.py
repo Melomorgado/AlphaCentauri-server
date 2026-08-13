@@ -3,7 +3,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('', RoleView.as_view()),
-    path('edit/<int:pk>', RoleEdit.as_view()),
-    path('delete/<int:pk>', RoleDelete.as_view()),
-    path('create/', RoleCreate.as_view()),
+    path('<int:pk>', RoleEdit.as_view()),
+    path('<int:pk>', RoleDelete.as_view()),
+    path('', RoleCreate.as_view()),
 ]

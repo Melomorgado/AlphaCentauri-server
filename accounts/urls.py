@@ -3,8 +3,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path('', AccountView.as_view()),
-    path('edit/<int:pk>/', AccountEdit.as_view()),
-    path('delete/<int:pk>/', AccountDelete.as_view()),
+    path('<int:pk>/', AccountEdit.as_view()),
+    path('<int:pk>/', AccountDelete.as_view()),
 
-    path('create/', AccountCreate.as_view()),
+    path('', AccountCreate.as_view()),
 ]

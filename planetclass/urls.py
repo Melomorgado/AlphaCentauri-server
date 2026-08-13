@@ -4,6 +4,6 @@ from .views import PlanetClassDelete, PlanetClassList, PlanetClassUpdate, Planet
 urlpatterns = [
     path('create/', PlanetClassCreate.as_view()),
     path('', PlanetClassList.as_view()),
-    path('<int:pk>/', PlanetClassUpdate.as_view()),
+    path('/<int:pk>/', PlanetClassUpdate.as_view()),
     path('<int:pk>/', PlanetClassDelete.as_view()),
 ]
